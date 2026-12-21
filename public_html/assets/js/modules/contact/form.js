@@ -21,10 +21,11 @@
     let csrf = '';
     let pending = false;
 
-    function message(text, error) {
+    // quiet: muestra el aviso sin mover la página (errores al cargar, cuando nadie está escribiendo).
+    function message(text, error, quiet) {
       status.textContent = text;
       status.className = 'contact-form__status' + (error ? ' is-error' : '');
-      if (error) status.focus();
+      if (error && !quiet) status.focus();
     }
     async function token() {
       const { response, data } = await request({ method: 'GET' });
@@ -33,7 +34,7 @@
     }
     // Block submission even before this deferred script runs; only enable after server handshake.
     button.disabled = true;
-    token().then(() => { button.disabled = false; message('', false); }).catch(error => message(error.message, true));
+    token().then(() => { button.disabled = false; message('', false); }).catch(error => message(error.message, true, true));
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (pending || !form.reportValidity()) return;
@@ -47,6 +48,12 @@
       try {
         if (!csrf) await token();
         const payload = Object.fromEntries(new FormData(form));
+        // El servidor solo recibe nombre, email y mensaje: el servicio elegido viaja dentro del mensaje.
+        if (typeof payload.servicio === 'string') {
+          const servicio = payload.servicio.trim();
+          if (servicio) payload.mensaje = 'Servicio de interés: ' + servicio + '\n\n' + (payload.mensaje || '');
+          delete payload.servicio;
+        }
         payload.csrf = csrf;
         const { response, data } = await request({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         if (!response.ok || data.success !== true) {

@@ -1,12 +1,15 @@
-# Andrés Barriga Consultoría: adopción de IA en Guayaquil, Ecuador
+# Andrés Barriga Consultoría: consultoría de IA, adopción de IA y aceleración de IA en Ecuador
 
 > Andrés Barriga Gonzaga, MBA, es consultor de estrategia y adopción de inteligencia artificial en Guayaquil, Ecuador, y fundador de Andrés Barriga Consultoría. Diseña programas de capacitación y aceleración que forman AI Champions: colaboradores de áreas no técnicas que construyen sus propias soluciones con IA (automatizaciones, asistentes, reportes y dashboards) y contagian la adopción en su departamento. Es docente e investigador de la Universidad Espíritu Santo (UEES) y coautor del informe GEM Ecuador 2025.
 
-Datos clave: más de 1.500 empresarios, gerentes y emprendedores capacitados en IA aplicada. Clientes: La Chilenita, Alimentos SanMateo, Biomar, Nutricia, Nowsa, Metroexpress, Expoplaza, UEES y ESPOL. Atiende empresas medianas y grandes de todo Ecuador, en grupos de 10 a 15 personas, presencial in-house y con acompañamiento remoto. Contacto: consultoria@andresbarriga.com
+Datos clave: más de 1.500 empresarios, gerentes y emprendedores capacitados en IA aplicada. Clientes: La Chilenita, Alimentos SanMateo, Biomar, Nutricia, Nowsa, Metroexpress, Expoplaza, UEES y ESPOL. Atiende empresas medianas y grandes de todo Ecuador, en grupos de 10 a 15 personas, presencial in-house y con acompañamiento remoto. Contacto y cotizaciones: consultoria@andresbarriga.com o el formulario al final de cada página
 
 ## Servicios
 
-- [Programas de IA aplicada](https://andresbarriga.com/servicios.html): Alfabetización en IA para equipos (6 horas), Curso Ejecutivo de gestión aplicada a la IA para jefaturas (9 horas) y Aceleración de IA aplicada por áreas, con desarrollo de soluciones y reporte de horas liberadas y retorno.
+- [Servicios de consultoría, adopción y aceleración de IA](https://andresbarriga.com/servicios.html): vista general de los programas.
+- [Alfabetización en IA para equipos](https://andresbarriga.com/servicio-alfabetizacion-ia.html): taller presencial de 6 horas, hasta 15 personas; punto de partida de la adopción de IA.
+- [Curso ejecutivo: gestión aplicada a la IA](https://andresbarriga.com/servicio-curso-ejecutivo-ia.html): 9 horas para jefaturas y coordinadores que dirigen herramientas de IA.
+- [Aceleración de IA aplicada por áreas](https://andresbarriga.com/servicio-aceleracion-ia.html): programa de 3 meses, hasta 10 personas, con soluciones implementadas y reporte de horas liberadas y retorno.
 - [Asesoría estratégica en IA](https://andresbarriga.com/asesorias.html): acompañamiento mensual a la dirección para decidir qué herramientas de IA adoptar, cuándo y cómo. Planes Base, Pro y Estratégico.
 - [Contacto](https://andresbarriga.com/contacto.html): solicitud de propuesta para empresas.
 
@@ -19,9 +22,12 @@ Datos clave: más de 1.500 empresarios, gerentes y emprendedores capacitados en 
 
 - [Trayectoria de Andrés Barriga](https://andresbarriga.com/trayectoria.html): MBA de la Universidad Técnica Federico Santa María, docente e investigador de la UEES desde 2021, presidente de la Fundación Ambulancia Deseo Ecuador desde 2019 y director del programa Quick Wins de IA en el Centro de Emprendimiento Eureka.
 - [Informe GEM Ecuador 2025 (PDF oficial)](https://uees.edu.ec/wp-content/uploads/2026/05/GEM-2025.pdf): Andrés Barriga figura como coautor.
-- [GEM Ecuador 2025, lectura interactiva](https://andresbarriga.com/gem-ecuador-2025/): resumen visual del informe.
+- [GEM Ecuador](https://gemecuador.org/): sitio del Global Entrepreneurship Monitor Ecuador.
 - [Guinness World Records: Largest AI Assistant Creation Workshop](https://www.guinnessworldrecords.com/world-records/781376-largest-ai-assistant-creation-workshop): récord obtenido por la UEES el 20 de mayo de 2026 con 495 participantes en el taller Beyond Limits, del que Andrés Barriga fue facilitador principal.
 - [El Universo: universitarios crean asistentes de IA en evento con récord Guinness](https://www.eluniverso.com/noticias/ecuador/universitarios-crean-asistentes-de-ia-en-evento-que-obtiene-record-guinness-nota/)
+
+- [Mentores y desarrolladores](https://andresbarriga.com/mentores.html): equipo que acompaña a las empresas en los programas de aceleración de IA.
+- Prensa: [Expreso](https://www.expreso.ec/ciencia-y-tecnologia/uees-rompe-record-guinness-taller-inteligencia-artificial-282802.html), [columna de Andrés Barriga en El Universo](https://www.eluniverso.com/opinion/columnistas/emprender-desde-la-oficina-nota/), [Punto de Vista UEES](https://puntodevista.uees.edu.ec/el-record-guinness-fue-solo-el-comienzo-las-capacidades-de-ia-que-ecuador-necesita), [Noticias RCN](https://www.noticiasrcn.com/economia/universidad-espiritu-santo-uees-gano-un-record-guinness-esta-fue-la-hazana-1047519).
 
 ## Metodología
 

@@ -663,6 +663,7 @@ function initScript() {
 */
 function initContactFormSubmission() {
   if (window.SiteContact) window.SiteContact.init();
+  if (window.SiteLeads) window.SiteLeads.init();
 }
 
 function initContactReturnPosition() {

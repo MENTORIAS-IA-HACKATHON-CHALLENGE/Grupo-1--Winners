@@ -9,7 +9,8 @@ DirectoryIndex index.html
   RewriteCond %{HTTP_HOST} ^www\.andresbarriga\.com$ [NC]
   RewriteRule ^ https://andresbarriga.com%{REQUEST_URI} [R=301,L,NE]
   # Micrositio GEM: URL antigua a la nueva
-  RewriteRule ^gem-hostinger-20260722T224451Z-1-001/gem-hostinger/(.*)$ /gem-ecuador-2025/$1 [R=301,L,NE]
+  RewriteRule ^gem-hostinger-20260722T224451Z-1-001/ https://gemecuador.org/ [R=301,L]
+  RewriteRule ^gem-ecuador-2025/?$ https://gemecuador.org/ [R=301,L]
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://andresbarriga.com%{REQUEST_URI} [R=308,L,NE]
 </IfModule>
