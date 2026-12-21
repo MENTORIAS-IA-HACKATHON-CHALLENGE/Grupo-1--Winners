@@ -2,3 +2,4 @@
 private/contact/config.php
 private/contact/storage/
 private/contact/vendor/
+.claude/
