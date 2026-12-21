@@ -1,0 +1,27 @@
+PÁGINA WEB DE ANDRÉS BARRIGA
+
+CONTENIDO
+public_html/: páginas HTML, recursos locales y endpoint de contacto.
+private/contact/: código del formulario; debe quedar FUERA de public_html.
+documentacion/: explicación de módulos y contrato de comunicación.
+
+PARA REVISAR LA PÁGINA
+Descomprime el ZIP y abre public_html/index.html. Para comprobar navegación completa usa un servidor web local. El formulario necesita un servidor PHP configurado; no funciona abriendo los HTML directamente.
+
+PARA PUBLICAR
+1. Sube el contenido de public_html/ a la raíz pública del dominio.
+2. Coloca private/ como carpeta hermana de public_html, fuera del acceso web.
+3. En private/contact, instala dependencias con Composer:
+   composer install --no-dev --prefer-dist
+   Conserva composer.lock y revisa composer audit antes de publicar.
+4. Copia config.example.php a config.php dentro de private/contact. Completa SMTP y genera una clave privada según el ejemplo. Nunca compartas este archivo configurado.
+5. PHP debe poder escribir en private/contact/storage (permisos 0700 cuando el hosting lo permita).
+6. Configura HTTPS y el dominio canónico. Este paquete usa https://andresbarriga.com; si lo publicas en otro dominio, actualiza origin en config.php y la redirección de public_html/.htaccess.
+7. Programa cleanup.php cada hora desde el panel del hosting.
+8. Comprueba el envío con una consulta propia y la recepción del correo.
+
+ESTADO DEL FORMULARIO
+Se incluye el código fuente. Todavía requiere instalar PHPMailer con Composer y configurar las credenciales SMTP. Sin ello no se envían mensajes ni se simula éxito.
+
+PRIVACIDAD
+Este ZIP no incluye el documento Word personal, credenciales SMTP, config.php, registros ni datos de consultas. El aviso de privacidad debe revisarse con la operación real antes de publicar.
