@@ -4,8 +4,10 @@
     {
       "name": "sitio-v2",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "/Users/gabrielagallardo/Desktop/03 Proyectos y desarrollo/Hackaton IA/pagina-andres-barriga-v2/public_html"],
-      "port": 8765
+      "runtimeArgs": [
+        "/Users/gabrielagallardo/Desktop/03 Proyectos y desarrollo/Hackaton IA/pagina-andres-barriga-v2/preview.py"
+      ],
+      "port": 8771
     }
   ]
 }

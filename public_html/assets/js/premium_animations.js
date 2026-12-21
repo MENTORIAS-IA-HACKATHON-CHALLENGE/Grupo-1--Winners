@@ -642,7 +642,8 @@ function initServiceCardsOpacity() {
    7. CONTACT FORM — Entrada stagger de campos + métodos
    ---------------------------------------------------------------- */
 function initContactFormReveal() {
-  var form = document.querySelector('.contact-form');
+  // Los campos de cotización deben estar visibles incluso al saltar al pie.
+  var form = document.querySelector('.contact-form:not(.ab-quote-form)');
   if (form && form.dataset.paContactReady !== 'true') {
     form.dataset.paContactReady = 'true';
 

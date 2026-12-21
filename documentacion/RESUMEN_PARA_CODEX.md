@@ -26,17 +26,17 @@ Historial de commits en `pagina-andres-barriga-v2`:
 ## 2. Cómo verlo en local
 
 ```bash
-cd "pagina-andres-barriga-v2/public_html" && python3 -m http.server 8765
+python3 pagina-andres-barriga-v2/preview.py
 ```
 
-Abrir http://localhost:8765/index.html
+Abrir http://127.0.0.1:8771/index.html.
 
-En local el formulario muestra "No se pudo iniciar el formulario…" porque PHP no corre con este servidor. Es normal; en el hosting funciona.
+La vista previa permite revisar el formulario. El envío de correo requiere PHP y SMTP configurados en el hosting.
 
 ## 3. Arquitectura del sitio (importante antes de tocar)
 
 - **HTML estático:** un archivo por página, sin framework. Las rutas son relativas, así que las páginas nuevas van en la raíz de `public_html`, nunca en subcarpetas.
-- **Librerías:** Barba.js (transiciones entre páginas), Locomotive Scroll (scroll suave; el objeto global es `window.scroll` y cada sección necesita `data-scroll-section`), GSAP + ScrollTrigger y jQuery.
+- **Librerías:** Barba.js (transiciones entre páginas), Locomotive Scroll (scroll suave; la instancia se crea en `reference_index_new.js` y cada sección necesita `data-scroll-section`), GSAP + ScrollTrigger y jQuery.
 - **CSP estricta en `.htaccess`:**
   - No se permite JS inline (ni `onclick`, ni `<script>` con código); solo archivos .js propios.
   - No modificar el script inline con hash del `<head>`.
@@ -52,7 +52,7 @@ En local el formulario muestra "No se pudo iniciar el formulario…" porque PHP 
   - los botones `[data-resena="Nombre"]`, que abren el formulario con "Reseña para Nombre:";
   - las animaciones `.ab-reveal`;
   - los carruseles `[data-ab-carousel]`.
-- **Caché:** al cambiar CSS o JS, sube el `?v=` en todos los HTML. Los valores actuales son `geo_sections.css?v=20261221c` y `leads.js?v=20261221b`.
+- **Caché:** al cambiar CSS o JS, sube el `?v=` en todos los HTML. Los valores actuales son `geo_sections.css?v=20261221h` y `leads.js?v=20261221h`.
 - **Imágenes nuevas:** van en `assets/images/ab/` (rediseño) y `assets/images/mentores/` (equipo). Usar JPG de 800 a 1600 px.
 
 ## 4. Documentos de la auditoría (`auditoria/`)
@@ -67,11 +67,11 @@ En local el formulario muestra "No se pudo iniciar el formulario…" porque PHP 
 ## 5. Lo que ya está hecho
 
 - **Portada (`index.html`):**
-  - Arriba: foto del récord Guinness de fondo, Andrés a la izquierda, "Consultor de IA", botones Cotizar y Ver resultados, y las cifras +1.500, 495, 17 y 30–60 %.
-  - Debajo: franja "En medios" y AI Champions con 6 fotos y el desplegable "¿Qué es un AI Champion?".
-  - "Para gerentes" y "Para equipos" con pasos desplegables.
+  - La portada elegida usa la foto del cartel Guinness, título «Consultoría de IA» y texto completo a la izquierda. El botón «Ver el récord Guinness» enlaza a trayectoria.html#record-guinness. Las cifras aparecen al deslizar.
+  - Debajo: carrusel de logos de medios y AI Champions con 6 fotos y el desplegable "¿Qué es un AI Champion?".
+  - Los bloques «Para gerentes» y «Para equipos» se retiraron temporalmente.
   - Servicios con "Ver más" y "Cotizar".
-  - Luego vienen "Quién soy", el adelanto de Mentores, los resultados, los clientes, los testimonios en video, las preguntas frecuentes, la galería y el formulario.
+  - Siguen «Quién soy», Mentores, retorno de la inversión, carrusel de clientes con 10 logos, cinco videos de cuatro participantes, preguntas frecuentes, galería de cinco fotos y formulario.
 - **Páginas de servicio:** `servicio-alfabetizacion-ia.html`, `servicio-curso-ejecutivo-ia.html` y `servicio-aceleracion-ia.html`. Cada una tiene ficha, Cotizar, casos y JSON-LD de Service y BreadcrumbList.
 - **`servicios.html`:** botones Cotizar y "Ver programa completo".
 - **`asesorias.html`:** banda de fotos y Cotizar por plan. El robot que cae sigue funcionando.
@@ -81,7 +81,7 @@ En local el formulario muestra "No se pudo iniciar el formulario…" porque PHP 
   - Publicaciones, con el GEM enlazado a https://gemecuador.org/.
   - Animaciones de entrada.
 - **`mentores.html`:**
-  - 9 perfiles del equipo del hackatón, con foto, rol, proyecto y reseñas.
+  - 9 perfiles del equipo del hackatón, distribuidos en filas de cinco y cuatro en escritorio, con foto, rol, proyecto y reseñas.
   - Las reseñas se envían con el formulario y se publican a mano: en cada perfil hay un bloque `<blockquote class="ab-review">` comentado para pegarlas, y hay que actualizar el contador.
 - **En todas las páginas:**
   - Formulario de cotización al final, en lugar de "Colaboremos juntos".

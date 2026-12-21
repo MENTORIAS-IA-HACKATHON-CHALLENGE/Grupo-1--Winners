@@ -573,6 +573,14 @@ function initPageTransitions() {
 
     scroll.on("scroll", () => ScrollTrigger.update());
 
+    // Recalcula el final de la página al abrir preguntas, reseñas o cargar medios.
+    const wrap = container.querySelector('[data-scroll-container]');
+    if (window.ResizeObserver && wrap) {
+      const observer = new ResizeObserver(() => scroll.update());
+      observer.observe(wrap);
+      pageCleanups.push(() => observer.disconnect());
+    }
+
     ScrollTrigger.scrollerProxy('[data-scroll-container]', {
       scrollTop(value) {
         return arguments.length ? scroll.scrollTo(value, 0, 0) : scroll.scroll.instance.scroll.y;
@@ -663,7 +671,15 @@ function initScript() {
 */
 function initContactFormSubmission() {
   if (window.SiteContact) window.SiteContact.init();
-  if (window.SiteLeads) window.SiteLeads.init();
+  if (window.SiteLeads) window.SiteLeads.init(target => {
+    if (scroll) {
+      scroll.update();
+      const offset = window.innerWidth <= 900 ? -80 : -28;
+      scroll.scrollTo(target, { offset, duration: 750, disableLerp: true });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
 }
 
 function initContactReturnPosition() {

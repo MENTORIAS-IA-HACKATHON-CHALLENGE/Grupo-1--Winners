@@ -18,6 +18,7 @@
     form.dataset.submitReady = 'true';
     const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector('.contact-form__status');
+    const submitLabel = button.textContent;
     let csrf = '';
     let pending = false;
 
@@ -34,7 +35,10 @@
     }
     // Block submission even before this deferred script runs; only enable after server handshake.
     button.disabled = true;
-    token().then(() => { button.disabled = false; message('', false); }).catch(error => message(error.message, true, true));
+    token().then(() => { button.disabled = false; message('', false); }).catch(() => {
+      const local = ['127.0.0.1', 'localhost'].includes(location.hostname);
+      message(local ? 'Vista previa local. El envío se habilita en el sitio con correo configurado.' : 'No se pudo iniciar el formulario. Recarga la página o escríbenos por correo.', true, true);
+    });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (pending || !form.reportValidity()) return;
@@ -78,7 +82,7 @@
       } finally {
         pending = false;
         button.disabled = false;
-        button.textContent = 'Enviar mensaje';
+        button.textContent = submitLabel;
         form.removeAttribute('aria-busy');
       }
     });

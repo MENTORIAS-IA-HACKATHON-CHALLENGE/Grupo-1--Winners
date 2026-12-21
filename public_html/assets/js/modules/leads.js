@@ -1,17 +1,17 @@
 /* ================================================================
    LEADS · Botones "Cotizar", animaciones de entrada y carruseles.
    Sin dependencias; compatible con Barba (delegación de eventos)
-   y con Locomotive Scroll (usa window.scroll si existe).
+   y con Locomotive Scroll (recibe el desplazamiento del sitio).
    ================================================================ */
 (function () {
   'use strict';
 
+  var scrollToSection;
   var revealObserver = null;
 
   function smoothScrollTo(target) {
-    var loco = window.scroll;
-    if (loco && typeof loco.scrollTo === 'function' && document.querySelector('[data-scroll-container]')) {
-      loco.scrollTo(target, { offset: -40, duration: 1.1 });
+    if (scrollToSection) {
+      scrollToSection(target);
     } else {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -39,7 +39,7 @@
     var form = target.querySelector('form') || target.closest('form');
     var text = form && form.querySelector('textarea[name="mensaje"]');
     if (text) text.value = 'Reseña para ' + trigger.getAttribute('data-resena') + ':\n';
-    smoothScrollTo(target);
+    smoothScrollTo(form || target);
     if (text) window.setTimeout(function () { text.focus({ preventScroll: true }); }, 1200);
     return true;
   }
@@ -59,7 +59,7 @@
     }
     var form = target.querySelector('form') || target.closest('form');
     chooseService(form, service);
-    smoothScrollTo(target);
+    smoothScrollTo(form || target);
     var first = form && form.querySelector('input[name="nombre"]');
     if (first) window.setTimeout(function () { first.focus({ preventScroll: true }); }, 1200);
   }
@@ -109,7 +109,19 @@
     });
   }
 
-  function init() {
+  function initRibbons() {
+    document.querySelectorAll('.ab-ribbon__track').forEach(function (track) {
+      if (track.children.length > 1) return;
+      var copy = track.firstElementChild.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('a').forEach(function (link) { link.tabIndex = -1; });
+      track.appendChild(copy);
+    });
+  }
+
+  function init(scroller) {
+    if (typeof scroller === 'function') scrollToSection = scroller;
+    initRibbons();
     document.documentElement.classList.add('ab-js');
     presetFromUrl();
     initReveal();
