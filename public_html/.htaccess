@@ -5,6 +5,11 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteRule ^(?:server|docs|scripts|tests|dist|node_modules|vendor)(?:/|$) - [F,L,NC]
   RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+  # Un solo dominio: www redirige a la versión sin www
+  RewriteCond %{HTTP_HOST} ^www\.andresbarriga\.com$ [NC]
+  RewriteRule ^ https://andresbarriga.com%{REQUEST_URI} [R=301,L,NE]
+  # Micrositio GEM: URL antigua a la nueva
+  RewriteRule ^gem-hostinger-20260722T224451Z-1-001/gem-hostinger/(.*)$ /gem-ecuador-2025/$1 [R=301,L,NE]
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://andresbarriga.com%{REQUEST_URI} [R=308,L,NE]
 </IfModule>
@@ -21,4 +26,13 @@ DirectoryIndex index.html
   <FilesMatch "\.(?:html|php)$">
     Header always set Cache-Control "no-store"
   </FilesMatch>
+</IfModule>
+
+# Caché de recursos estáticos (las páginas HTML siguen con no-store)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType font/otf "access plus 1 year"
 </IfModule>

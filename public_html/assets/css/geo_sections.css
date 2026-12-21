@@ -1,0 +1,222 @@
+/* Secciones GEO/AEO agregadas en la hackatón (dic. 2026).
+   Usa la paleta de marca: crema #EAE0D5, negro cálido #0A0908, azul petróleo #22333B,
+   marrón grisáceo #5E503F, bronce #C6AC8F y acento cobre #C98945. */
+
+:root {
+   --ab-cream: #EAE0D5;
+   --ab-ink: #0A0908;
+   --ab-petrol: #22333B;
+   --ab-brown: #5E503F;
+   --ab-bronze: #C6AC8F;
+   --ab-copper: #C98945;
+}
+
+/* Rótulos que antes eran <h5> (menú y pie): mismo estilo, sin ensuciar los títulos */
+.h5 {
+   font-family: 'Dennis Sans', sans-serif;
+   font-weight: 450;
+   font-size: .6em;
+   line-height: 1.065;
+   margin-bottom: 1em;
+   text-transform: uppercase;
+   letter-spacing: .05em;
+   opacity: .5;
+}
+.fixed-nav .nav-row .h5 { margin-bottom: 3em; }
+.bottom-footer .h5 { margin-bottom: 1.5em; }
+.socials .h5 { padding-left: calc(var(--gap-padding) * .5); margin-bottom: 1em; }
+
+/* Títulos que cambiaron de etiqueta pero conservan el tamaño visual */
+h2.h4 {
+   font-size: clamp(1.55em, 2.3vw, 2.5em);
+   line-height: 1.45;
+   margin-bottom: 1em;
+}
+h2.split-intro-title { font-weight: 500; }
+
+/* Bloques de contenido */
+.ab-section { padding: clamp(4em, 9vw, 8em) 0; }
+.ab-section--cream { background: var(--ab-cream); }
+.ab-section--dark { background: var(--ab-petrol); color: var(--ab-cream); }
+.ab-section--dark h2, .ab-section--dark h3, .ab-section--dark p, .ab-section--dark li { color: var(--ab-cream); }
+
+.ab-wrap { width: min(1100px, 90vw); margin: 0 auto; }
+.ab-eyebrow {
+   display: inline-block;
+   font-size: .72em;
+   letter-spacing: .12em;
+   text-transform: uppercase;
+   color: var(--ab-copper);
+   margin-bottom: 1.2em;
+}
+.ab-section h2 {
+   font-size: clamp(1.9em, 3.6vw, 3.2em);
+   line-height: 1.1;
+   margin-bottom: .6em;
+   max-width: 18em;
+}
+.ab-section h3 {
+   font-size: clamp(1.15em, 1.6vw, 1.45em);
+   line-height: 1.3;
+   margin-bottom: .5em;
+}
+.ab-lead {
+   font-size: clamp(1.05em, 1.35vw, 1.25em);
+   line-height: 1.6;
+   max-width: 46em;
+   margin-bottom: 1.5em;
+}
+.ab-grid { display: grid; gap: clamp(1.2em, 2.5vw, 2em); }
+.ab-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ab-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ab-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.ab-card {
+   background: #fff;
+   border: 1px solid rgba(10, 9, 8, .08);
+   border-radius: 18px;
+   padding: clamp(1.3em, 2.4vw, 2em);
+}
+.ab-section--dark .ab-card { background: rgba(234, 224, 213, .06); border-color: rgba(234, 224, 213, .18); }
+.ab-card p { line-height: 1.6; }
+.ab-card .ab-tag {
+   display: inline-block;
+   font-size: .7em;
+   letter-spacing: .08em;
+   text-transform: uppercase;
+   color: var(--ab-brown);
+   margin-bottom: .8em;
+}
+.ab-section--dark .ab-card .ab-tag { color: var(--ab-bronze); }
+
+/* Cifras */
+.ab-stat strong {
+   display: block;
+   font-size: clamp(2.2em, 4.4vw, 3.6em);
+   line-height: 1;
+   color: var(--ab-copper);
+   font-weight: 500;
+   margin-bottom: .25em;
+}
+.ab-stat span { display: block; font-size: .95em; line-height: 1.45; }
+.ab-source { font-size: .8em; opacity: .7; margin-top: 1.5em; }
+.ab-source a { text-decoration: underline; }
+
+/* Fórmula del retorno */
+.ab-formula {
+   font-size: clamp(1.05em, 1.5vw, 1.3em);
+   background: var(--ab-ink);
+   color: var(--ab-cream);
+   border-radius: 14px;
+   padding: 1.1em 1.4em;
+   margin: 1em 0 1.5em;
+   line-height: 1.5;
+}
+
+/* Muro de clientes (logotipos en texto hasta tener los archivos oficiales) */
+.ab-logos {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+   gap: 1px;
+   background: rgba(10, 9, 8, .1);
+   border: 1px solid rgba(10, 9, 8, .1);
+   border-radius: 16px;
+   overflow: hidden;
+}
+.ab-logos li {
+   list-style: none;
+   background: #fff;
+   min-height: 96px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   text-align: center;
+   padding: 1em;
+   font-size: 1.05em;
+   letter-spacing: .02em;
+   color: var(--ab-petrol);
+}
+.ab-logos li img { max-width: 140px; max-height: 56px; object-fit: contain; filter: grayscale(1); opacity: .85; }
+
+/* Botones de acción con el acento cobre */
+.ab-actions { display: flex; flex-wrap: wrap; gap: .8em; margin-top: 1.5em; }
+.ab-btn {
+   display: inline-flex;
+   align-items: center;
+   gap: .5em;
+   padding: .95em 1.6em;
+   border-radius: 999px;
+   background: var(--ab-copper);
+   color: var(--ab-ink) !important;
+   font-weight: 500;
+   text-decoration: none;
+   transition: transform .2s ease, background .2s ease;
+}
+.ab-btn:hover { transform: translateY(-2px); background: #d89a57; }
+.ab-btn--ghost { background: transparent; border: 1px solid currentColor; color: inherit !important; }
+.ab-section--dark .ab-btn--ghost { color: var(--ab-cream) !important; }
+.ab-btn:focus-visible { outline: 3px solid var(--ab-petrol); outline-offset: 3px; }
+
+/* Tres caminos */
+.ab-paths .ab-card { display: flex; flex-direction: column; }
+.ab-paths .ab-card p { flex: 1; }
+.ab-paths a.ab-link { margin-top: 1.2em; color: var(--ab-copper); font-weight: 500; }
+
+/* FAQ */
+.ab-faq { border-top: 1px solid rgba(10, 9, 8, .12); }
+.ab-faq details { border-bottom: 1px solid rgba(10, 9, 8, .12); padding: 1.2em 0; }
+.ab-faq summary {
+   cursor: pointer;
+   list-style: none;
+   display: flex;
+   justify-content: space-between;
+   gap: 1em;
+   align-items: baseline;
+}
+.ab-faq summary::-webkit-details-marker { display: none; }
+.ab-faq summary h3 { margin: 0; font-size: clamp(1.05em, 1.45vw, 1.3em); }
+.ab-faq summary::after { content: "+"; font-size: 1.5em; color: var(--ab-copper); line-height: 1; }
+.ab-faq details[open] summary::after { content: "–"; }
+.ab-faq details p { margin-top: .9em; max-width: 52em; line-height: 1.65; }
+
+/* Casos y testimonios */
+.ab-case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5em, 3vw, 3em); align-items: center; padding: clamp(2em, 4vw, 3.5em) 0; border-top: 1px solid rgba(10, 9, 8, .1); }
+.ab-case:nth-of-type(even) .ab-case__media { order: 2; }
+.ab-case__media img { width: 100%; height: auto; border-radius: 18px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.ab-case ul { margin: 1em 0 0 1.1em; }
+.ab-case li { margin-bottom: .4em; line-height: 1.5; list-style: disc; }
+.ab-case .ab-grid { margin-top: 1.4em; }
+
+.ab-video { background: var(--ab-ink); border-radius: 18px; overflow: hidden; }
+.ab-video video { width: 100%; display: block; aspect-ratio: 9 / 16; object-fit: cover; background: var(--ab-ink); }
+.ab-video figcaption { padding: 1em 1.2em 1.3em; color: var(--ab-cream); }
+.ab-video figcaption strong { display: block; font-size: 1.05em; }
+.ab-video figcaption span { font-size: .85em; opacity: .75; }
+
+.ab-table { width: 100%; border-collapse: collapse; font-size: .95em; }
+.ab-table th, .ab-table td { text-align: left; padding: .8em .6em; border-bottom: 1px solid rgba(10, 9, 8, .12); vertical-align: top; }
+.ab-table th { font-weight: 500; color: var(--ab-brown); font-size: .8em; text-transform: uppercase; letter-spacing: .06em; }
+
+/* Hero: que el nombre nunca se corte y la propuesta se lea */
+.home-header .ab-hero-claim {
+   max-width: 22em;
+   font-size: clamp(1.05em, 1.6vw, 1.45em);
+   line-height: 1.35;
+   color: var(--ab-cream);
+   text-shadow: 0 1px 14px rgba(10, 9, 8, .55);
+}
+.home-header .ab-hero-claim strong { color: #fff; font-weight: 500; }
+
+@media (max-width: 900px) {
+   .ab-grid--3, .ab-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .ab-case { grid-template-columns: 1fr; }
+   .ab-case:nth-of-type(even) .ab-case__media { order: 0; }
+}
+@media (max-width: 560px) {
+   .ab-grid--2, .ab-grid--3, .ab-grid--4 { grid-template-columns: 1fr; }
+   .ab-table { font-size: .85em; }
+}
+
+.ab-list { margin: 0 0 0 1.1em; }
+.ab-list li { list-style: disc; margin-bottom: .7em; line-height: 1.55; }
+.ab-list a, .ab-lead a, .ab-table a { text-decoration: underline; text-underline-offset: 2px; }

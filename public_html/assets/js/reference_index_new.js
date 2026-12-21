@@ -1635,11 +1635,18 @@ function initStatNumbers() {
       stat.textContent = Math.round(currentMin) + "\u2009-\u2009" + Math.round(currentMax) + suffix;
     };
 
-    ScrollTrigger.create({
-      trigger: stat,
-      start: "top 85%",
-      once: true,
-      onEnter: () => {
+    // Con Locomotive Scroll el ScrollTrigger a veces no se dispara y las cifras
+    // quedaban invisibles. IntersectionObserver funciona con transformaciones y,
+    // si el navegador no lo soporta, la cifra real ya está escrita en el HTML.
+    const run = (fn) => {
+      if (!("IntersectionObserver" in window)) { stat.classList.add("is-visible"); return; }
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
+      }, {threshold: 0.2});
+      io.observe(stat);
+    };
+    run(() => {
+      ({onEnter: () => {
         stat.classList.add("is-visible");
 
         if (min && max) {
@@ -1663,7 +1670,7 @@ function initStatNumbers() {
           onUpdate: () => renderSingle(counter.value),
           onComplete: () => renderSingle(Number(value || 0))
         });
-      }
+      }}).onEnter();
     });
   });
 }
