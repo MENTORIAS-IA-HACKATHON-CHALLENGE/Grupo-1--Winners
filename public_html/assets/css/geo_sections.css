@@ -491,7 +491,7 @@ h2.split-intro-title { font-weight: 500; }
    .nav-bar .links-wrap { gap: .1em; }
    .nav-bar .links-wrap .btn-link .btn-click { padding: .75em .5em; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1023px) {
    .nav-bar .links-wrap li { display: none; }
    .nav-bar .links-wrap li:last-child { display: block; }
 }
@@ -709,7 +709,26 @@ h2.split-intro-title { font-weight: 500; }
 @keyframes ab-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 /* Con 8 enlaces (Academia incluida) el menú superior necesita más ancho */
 .nav-bar .credits-top .btn-text-inner { white-space: nowrap; }
-@media (min-width: 1181px) and (max-width: 1440px) {
-   .nav-bar .links-wrap li { display: none; }
-   .nav-bar .links-wrap li:last-child { display: block; }
+
+
+/* Botones del menú superior visibles desde 1024 px, más compactos */
+@media (min-width: 1024px) {
+   .nav-bar .links-wrap li:last-child { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1500px) {
+   .nav-bar { padding-left: 3vw; padding-right: 3vw; }
+   .nav-bar .links-wrap { gap: 0; }
+   .nav-bar .links-wrap .btn-link .btn-click { padding: .7em .42em; }
+   .nav-bar .links-wrap .btn-text, .nav-bar .credits-top .btn-text { font-size: clamp(.74rem, .95vw, .95rem); }
+}
+
+/* Menú desplegable: palabras más pequeñas, con ícono */
+.fixed-nav .links-wrap .btn-click { display: inline-flex; align-items: center; gap: .55em; }
+.fixed-nav .links-wrap .btn-text, .fixed-nav .links-wrap .btn-text-inner { font-size: clamp(1.45rem, 2.6vw, 2.2rem); line-height: 1.25; }
+.fixed-nav .links-wrap li { margin-bottom: .1em; }
+.ab-nav-icon { display: inline-flex; width: 1.15em; height: 1.15em; font-size: clamp(1.2rem, 2vw, 1.6rem); color: #c8a37a; flex: none; }
+.ab-nav-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1024px) and (max-width: 1500px) {
+   .nav-bar .links-wrap .btn-text, .nav-bar .credits-top .btn-text { padding-left: .35em; padding-right: .35em; }
+   .nav-bar .links-wrap .btn-link .btn-click, .nav-bar .credits-top .btn-click { padding-left: .3em; padding-right: .3em; }
 }
