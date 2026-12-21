@@ -120,3 +120,16 @@ La vista previa permite revisar el formulario. El envío de correo requiere PHP 
 4. Opcional: cambiar la foto de Marco Gutiérrez (selfie con el celular tapando la cara).
 5. Conflicto de cifras: la página de certificación de la UEES dice "más de 700" capacitados; el sitio usa 1.500 (confirmado por el equipo).
 6. Opcional: más notas de Forbes o El Universo si aparecen.
+
+## Academia conectada (21 de diciembre de 2026)
+
+- La academia (app compilada con Vite y React) se copió de `~/Downloads/academia/` a `public_html/academia/`, así que queda en andresbarriga.com/academia/. Ya trae enlaces de vuelta: `../index.html` y `../contacto.html`.
+  - Cumple la CSP del sitio: no tiene JS inline ni recursos externos.
+  - Tiene `noindex`, por eso no está en el sitemap.
+- **Menú:** botón "Academia" después de "Servicios" en todas las páginas (`href="academia/"` con `data-barba-prevent="self"`, porque no es una página de Barba).
+  - Con 8 enlaces, hasta 1440 px de ancho se muestra el botón "Menú".
+- **Landing:** sección `#academia` (clase `.ab-academy`) entre Servicios y "Quién soy", con las 4 portadas de los minicursos.
+- **Clientes:** dos filas (`.ab-clientes-rows`) en sentidos opuestos, sin líneas, con logos que flotan.
+  - No se detienen al pasar el mouse ni al hacer clic.
+  - Solo se detienen si el sistema tiene activada la opción "reducir movimiento".
+- **Para actualizar la academia:** recompila y vuelve a copiar la carpeta completa a `public_html/academia/`.
